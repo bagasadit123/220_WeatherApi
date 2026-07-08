@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <p id="lokasi"></p>
+    <hr>
+    <div id="tampilan"></div>
+
+    <h3> Nama : Bagas Arif Aditya
+         NIM : 20250140220
+    </h3>
+
+    <br>
+    <input type="text" id="inputLokasi" value="Bandung">
+    <button onclick="cariCuaca()">Cari</button>
+
+    <script>
+        function cariCuaca(){
+            const kota = document.getElementById("inputLokasi").value;
+
+            const urlapi = "https://api.weatherapi.com/v1/current.json?key=e4adae053f6e478399f24853260807&q=" + kota + "&aqi=no";
+
+            $.ajax({
+                url : urlapi,
+                method : "GET",
+                success : function(data){
+                    console.log(data);
+
+                    const v = document.getElementById("tampilan");
+                    const l = document.getElementById("lokasi");
+
+                    let namaKota   = data.location.name;
+                    let region     = data.location.region;
+                    let country    = data.location.country;
+                    let longitude  = data.location.lon;
+                    let latitude   = data.location.lat;
+
+                    let suhuC      = data.current.temp_c;
+                    let suhuF      = data.current.temp_f;
+                    let kelembapan = data.current.humidity;
+
+                    v.innerHTML = suhuC + "°C / " + suhuF + "°F<br>Kelembapan: " + kelembapan + "%";
+                    l.innerHTML = namaKota + ", " + region + ", " + country + "<br>Lat: " + latitude + " | Lon: " + longitude;
+                },
+                error: function(error) {
+                    console.log(error);
+                    alert("Kota tidak ditemukan atau terjadi kesalahan permintaan data.");
+                }
+            });
+        }
+
+        cariCuaca();
+    </script>
+</body>
+</html>
